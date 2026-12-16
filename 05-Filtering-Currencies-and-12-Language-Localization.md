@@ -6,8 +6,8 @@ Every list endpoint (`/api/v1/catalog`, `/api/v1/diffs`, `/api/v1/advisories`) s
 
 | Parameter | Example | Description |
 | :--- | :--- | :--- |
-| `q` | `?q=open_weight coding` | Multi-token search across ALL top-level and nested record/diff attributes |
-| `attr.<key>` / `<key>` | `?attr.open_weight=true` | Match any catalog or nested attribute directly (comma-separated OR list) |
+| `q` | `?q=coding tools` | Multi-token search across ALL top-level and nested record/diff attributes |
+| `attr.<key>` / `<key>` | `?attr.capabilities=vision` | Match any catalog or nested attribute directly (comma-separated OR list) |
 | `min_coding`, `min_writing`, `min_reasoning`, `min_value` | `?min_coding=88` | Minimum AI benchmark thresholds (`0..100`) |
 | `min_cvss`, `min_epss` | `?min_cvss=8&min_epss=0.5` | Security exploit severity & EPSS probability floors |
 | `min_context`, `max_output_price` | `?min_context=200000&max_output_price=5` | Model context window floor & output token cost ceiling |
@@ -25,7 +25,7 @@ Examples combining universal attribute filters, numeric floors, currency convers
 ```bash
 curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}"   "https://stackcaliper.ca/api/v1/catalog?q=claude&category=cloud_ai_pricing&currency=CAD&lang=fr"
 
-curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}"   "https://stackcaliper.ca/api/v1/catalog?attr.open_weight=true&min_coding=86&max_output_price=5&currency=CAD"
+curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}"   "https://stackcaliper.ca/api/v1/catalog?attr.capabilities=vision&min_coding=70&max_output_price=15&currency=CAD"
 
 curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}"   "https://stackcaliper.ca/api/v1/diffs?field=primary_price_usd&severity=high,critical"
 ```
