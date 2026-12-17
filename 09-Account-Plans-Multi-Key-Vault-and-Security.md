@@ -10,7 +10,7 @@ Each paid tier automatically includes every capability from the tiers below it:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `sandbox` (`free`) | `$0` / `CA$0` | `30` Requests/Min | `1` seat | `1` key | 15-row sample preview, calculator, 8 sample charts & StackCaliper PR Guard CLI/Action |
 | `standard` | `$19` / `~CA$27/mo` | `300` Requests/Min | `3` seats | `3` keys | Everything in Sandbox + 100% of AI pricing, benchmarks & cloud CSV/JSON + Email digests |
-| `pro` | `$39` / `~CA$55/mo` | `600` Requests/Min | `5` seats | `5` keys | Everything in Standard + all 1600 A3 Charts (3,200 SVGs + JSON Workflow API), Remote MCP & Slack/Discord webhooks |
+| `pro` | `$39` / `~CA$55/mo` | `600` Requests/Min | `5` seats | `5` keys | Everything in Standard + all 1684 A3 Charts (3,368 SVGs + JSON Workflow API), Remote MCP & Slack/Discord webhooks |
 | `enterprise` | `$99` / `~CA$140/mo` | `1,800` Requests/Min | `15` seats | `10` keys | Everything in Pro + full CISA KEV CVEs, official fix links, Org PR Guard rulesets & filtered webhooks |
 | `custom` | Tailored Quote | `3,000+` Requests/Min | `25+` configurable | Configurable | Everything in Enterprise + custom seat limits, volume agreements, bespoke feeds & direct CAD invoicing |
 

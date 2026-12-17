@@ -21,11 +21,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@main
 
       - name: Run StackCaliper Guard
         id: guard
-        uses: slader123456/stackcaliper@v1
+        uses: slader123456/stackcaliper@latest
         with:
           target-path: "."
           output-format: "text"
@@ -56,7 +56,7 @@ jobs:
 | `remediation-sla` | `Immediate (24h)` | Recommended fix window |
 | `active-rules-checked` | `897` | Total built-in and feed-compiled rules evaluated |
 
-Use `slader123456/stackcaliper@v1` or `slader123456/stackcaliper@latest` for automatic release updates without changing workflows, or `@main` for active development.
+Use `slader123456/stackcaliper@latest` or `@main` (or `@v1`) for automatic rule/scanner updates without editing workflow files.
 
 Every workflow run also appends a Category Breakdown and per-finding Points table directly to the GitHub Actions Job Summary tab.
 

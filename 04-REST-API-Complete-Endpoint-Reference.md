@@ -3,7 +3,7 @@
 Base URL: `https://stackcaliper.ca`  
 Machine-Readable Schema: [https://stackcaliper.ca/openapi.json](https://stackcaliper.ca/openapi.json)
 
-Send your `sc_live_*` key in `Authorization: Bearer sc_live_...` to raise the limit from `30` to `300`-`1,800` Requests Per Minute (`standard`+) and unlock all 2,100+ deduplicated records across 277 feeds, 1,800+ diffs, and deep official vendor documentation URLs.
+Send your `sc_live_*` key in `Authorization: Bearer sc_live_...` to raise the limit from `30` to `300`-`1,800` Requests Per Minute (`standard`+) and unlock all 2,100+ deduplicated records across 714 feeds, 1,900+ diffs, and deep official vendor documentation URLs.
 
 ## Public Intelligence Endpoints
 
@@ -12,13 +12,14 @@ Send your `sc_live_*` key in `Authorization: Bearer sc_live_...` to raise the li
 | `GET` | `/api/v1/health` | Service status and edge clock check |
 | `GET` | `/api/v1/auth/verify` | Verify Bearer `sc_live_*` key or session entitlement & live remaining RPM |
 | `GET` | `/api/v1/catalog` | Multi-filter catalog of 2,100+ models, clouds, EOLs, CVEs |
-| `GET` | `/api/v1/diffs` | Sorted `1,800+` diffs (critical exploits & deprecations first) |
+| `GET` | `/api/v1/diffs` | Sorted `1,900+` diffs (critical exploits & deprecations first) |
 | `GET` | `/api/v1/advisories` | Focused security & deprecation advisories (`CISA KEV`, `EPSS`, EOL) |
 | `GET` | `/api/v1/pricing/estimate` | Live monthly token cost estimation across providers |
 | `GET` | `/api/v1/benchmarks/recommend` | Cost vs Coding/Writing/Reasoning Pareto recommender |
 | `GET` | `/api/v1/currencies` | Live FX table (`CAD` default + `USD`, `EUR`, `GBP`, `AUD`, `JPY`) |
 | `GET` | `/api/v1/languages` | 12 supported UI & API language metadata (`ar` includes `rtl`) |
-| `GET` | `/api/v1/foundry/render` | Render any of 1600 A3 charts (`?format=svg`; `?format=json` & `?provider=` require Pro+) |
+| `GET` | `/api/v1/foundry/render` | Authenticated Render API for 1684 A3 charts (`?format=svg`; `?format=json` & `?provider=` require Pro+) |
+| `POST` | `/api/v1/tenant/audit` | Enterprise Cloud Tenant Cost & Risk Auditor (`Azure`, `AWS`, `GCP`, `OCI` read-only inventory JSON; rejects raw secrets with 400) |
 | `GET` | `/api/v1/badges/{id}.svg` | Render any of 14 live repo telemetry badges |
 | `GET` | `/feed.xml` | Atom XML feed of priority changes |
 | `POST` | `/mcp` | JSON-RPC 2.0 Streamable HTTP MCP endpoint |

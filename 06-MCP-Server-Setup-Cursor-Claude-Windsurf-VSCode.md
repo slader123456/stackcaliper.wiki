@@ -57,7 +57,7 @@ It speaks standard JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) with 
 2. `estimate_workload_cost`: Compute exact monthly token cost across providers in `CAD`, `USD`, `EUR`, `GBP`, `AUD`, or `JPY` (`input_millions`, `output_millions`, `sku`).
 3. `recommend_model_for_task`: Rank frontier LLMs for `coding`, `writing`, or `reasoning` by Pareto Value Score and compute savings vs. a `current_sku` (e.g., `gpt-4o` or `claude-opus-4-6`).
 4. `audit_cve_and_eol`: Query actively exploited CVEs (`only_kev=true`, `q="netscaler"`, `severity="critical"`) and upcoming runtime sunsets with official remediation URLs.
-5. `render_architecture_blueprint`: Fetch any of the 1600 A3 technical charts (`3,200` light & dark SVGs; Pro+ unlocks non-sample charts, `&format=json` workflow series, and `&provider=` filtering) (`preset`, `theme=archival|instrument`, `format=svg|json`, `provider`, `currency`, `lang`).
+5. `render_architecture_blueprint`: Fetch any of the 1684 A3 technical charts (`3,368` light & dark SVGs; Pro+ unlocks non-sample charts, `&format=json` workflow series, and `&provider=` filtering) (`preset`, `theme=archival|instrument`, `format=svg|json`, `provider`, `currency`, `lang`).
 
 Verify via curl or Node anytime: see [`examples/node_mcp_and_rest.mjs`](https://github.com/slader123456/stackcaliper/blob/main/examples/node_mcp_and_rest.mjs).
 

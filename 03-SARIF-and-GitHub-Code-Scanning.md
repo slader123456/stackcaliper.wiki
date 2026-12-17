@@ -21,10 +21,10 @@ jobs:
   sarif:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@main
 
       - name: Generate SARIF report
-        uses: slader123456/stackcaliper@v1
+        uses: slader123456/stackcaliper@latest
         id: guard
         with:
           target-path: "."
