@@ -50,11 +50,15 @@ jobs:
 | Output | Example Value | Purpose |
 | :--- | :--- | :--- |
 | `findings-count` | `3` | Total findings detected |
-| `risk-score` | `45` | Weighted `0..100` PR risk score |
+| `risk-score` | `45` | Bounded `0..100` PR risk score |
+| `raw-risk-score` | `45` | Uncapped sum of per-finding risk points |
 | `risk-grade` | `D` | Letter grade `A` (clean) to `F` (critical) |
 | `remediation-sla` | `Immediate (24h)` | Recommended fix window |
+| `active-rules-checked` | `824` | Total built-in and feed-compiled rules evaluated |
 
-Every workflow run also appends a clean Markdown summary table directly to the GitHub Actions Job Summary tab.
+Use `slader123456/stackcaliper@v1` or `slader123456/stackcaliper@latest` for automatic release updates without changing workflows, or `@main` for active development.
+
+Every workflow run also appends a Category Breakdown and per-finding Points table directly to the GitHub Actions Job Summary tab.
 
 ---
 [<- Back: Wiki Home](Home)
