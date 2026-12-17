@@ -1,10 +1,10 @@
 # 11. 100 Technical Vector Plates & 14 Live Repo Badges
 
-StackCaliper generates **100 deterministic A3 landscape vector plates** (`200` theme-matched light Archival & dark Instrument SVGs) directly from live verified snapshots, plus **14 embeddable shields/badges** for GitHub READMEs.
+StackCaliper generates **100 deterministic A3 landscape vector plates** (`200` theme-matched light Archival & dark Instrument SVGs with top 15-minute `Updated:` stamps) directly from live verified snapshots, plus **14 embeddable shields/badges** for GitHub READMEs.
 
-## Browse & Click-to-Zoom Plates Online
+## Browse, Expand & Download Plates Online (No Code Required)
 
-Open [https://stackcaliper.ca/foundry/](https://stackcaliper.ca/foundry/) to filter all 100 plates by category:
+Sign in once on Pro, Enterprise, or an unlocked Custom plan and open [https://stackcaliper.ca/foundry/](https://stackcaliper.ca/foundry/) to filter all 100 plates, view every SVG live in the browser, expand full-screen, and download Light or Dark SVGs directly:
 - **AI Benchmarks (`30` plates):** Coding/Writing/Reasoning Pareto curves, SWE-bench vs Aider vs Elo heatmaps, open-weight vs proprietary efficiency frontiers, input/output ratios, switch savings waterfalls
 - **Security & CVEs (`28` plates):** CISA KEV vs EPSS quadrants, CVSS density curves, ransomware & cloud-native CVE advisories, patch cadence & remediation queues
 - **Runtime Sunsets (`22` plates):** Python/Node/Go/Rust/Kubernetes/Ubuntu/Database EOL timelines, imminent 90-day sunset countdowns, payment rail migration paths

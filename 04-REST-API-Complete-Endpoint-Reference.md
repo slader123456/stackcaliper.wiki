@@ -3,15 +3,15 @@
 Base URL: `https://stackcaliper.ca`  
 Machine-Readable Schema: [https://stackcaliper.ca/openapi.json](https://stackcaliper.ca/openapi.json)
 
-Send your `sc_live_*` key in `Authorization: Bearer sc_live_...` to raise the limit from `30` to `300`-`1,800` Requests Per Minute (`standard`+) and unlock all 1,100+ deduplicated records, 900+ diffs, and official vendor documentation URLs.
+Send your `sc_live_*` key in `Authorization: Bearer sc_live_...` to raise the limit from `30` to `300`-`1,800` Requests Per Minute (`standard`+) and unlock all 1,300+ deduplicated records, 1,000+ diffs, and official vendor documentation URLs.
 
 ## Public Intelligence Endpoints
 
 | Method | Path | Purpose |
 | :--- | :--- | :--- |
 | `GET` | `/api/v1/health` | Service status and edge clock check |
-| `GET` | `/api/v1/catalog` | Multi-filter catalog of 1,100+ models, clouds, EOLs, CVEs |
-| `GET` | `/api/v1/diffs` | Sorted `900+` diffs (critical exploits & deprecations first) |
+| `GET` | `/api/v1/catalog` | Multi-filter catalog of 1,300+ models, clouds, EOLs, CVEs |
+| `GET` | `/api/v1/diffs` | Sorted `1,000+` diffs (critical exploits & deprecations first) |
 | `GET` | `/api/v1/advisories` | Focused security & deprecation advisories (`CISA KEV`, `EPSS`, EOL) |
 | `GET` | `/api/v1/pricing/estimate` | Live monthly token cost estimation across providers |
 | `GET` | `/api/v1/benchmarks/recommend` | Cost vs Coding/Writing/Reasoning Pareto recommender |

@@ -3,7 +3,7 @@
 ## Frequently Asked Questions
 
 - **Why are my REST `/api/v1/catalog` results capped at 15 rows with `remediation_locked: true`?**  
-  Unauthenticated and `free` (Sandbox) keys receive a sample preview of up to 15 records (configurable 10-20) without vendor fix links. Authenticate with an active paid key (`standard`, `pro`, `enterprise`, or `custom`) via `Authorization: Bearer sc_live_...` to unlock all 1,100+ deduplicated records and official remediation URLs.
+  Unauthenticated and `free` (Sandbox) keys receive a sample preview of up to 15 records (configurable 10-20) without vendor fix links. Authenticate with an active paid key (`standard`, `pro`, `enterprise`, or `custom`) via `Authorization: Bearer sc_live_...` or sign in at `https://stackcaliper.ca/account/` to unlock all 1,300+ deduplicated records, all 100 interactive charts in the browser, and official remediation URLs.
 
 - **Why did my portal session sign out automatically after 1 hour?**  
   For credential hygiene, StackCaliper browser sessions expire automatically after 60 minutes (`3600` seconds), refreshing the page and clearing browser storage with a notification. Re-authenticate on `https://stackcaliper.ca/account/` to start a fresh 1-hour window.

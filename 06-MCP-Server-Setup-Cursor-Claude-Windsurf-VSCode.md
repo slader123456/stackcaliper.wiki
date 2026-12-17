@@ -6,7 +6,7 @@ StackCaliper hosts a public Streamable HTTP **Model Context Protocol (MCP)** end
 https://stackcaliper.ca/mcp
 ```
 
-It speaks standard JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) with zero local daemon required. Adding your paid `Authorization: Bearer sc_live_...` header unlocks all 1,100+ records, 600 Requests Per Minute, and official vendor remediation links inside agent replies.
+It speaks standard JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) with zero local daemon required. Adding your paid `Authorization: Bearer sc_live_...` header unlocks all 1,300+ records, 600+ Requests Per Minute, and official vendor remediation links inside agent replies.
 
 ## Cursor (`.cursor/mcp.json`)
 

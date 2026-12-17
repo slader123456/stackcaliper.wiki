@@ -1,6 +1,6 @@
 # 09. Account Plans, Multi-Key Vault & Password Security
 
-Compare cumulative bundles at **[https://stackcaliper.ca/plans/](https://stackcaliper.ca/plans/)** and manage keys or webhook alerts inside **[https://stackcaliper.ca/account/](https://stackcaliper.ca/account/)**.
+Compare cumulative bundles at **[https://stackcaliper.ca/plans/](https://stackcaliper.ca/plans/)** (plus complete specs at **[https://stackcaliper.ca/plans/details/](https://stackcaliper.ca/plans/details/)**) and manage keys or webhook alerts inside **[https://stackcaliper.ca/account/](https://stackcaliper.ca/account/)**.
 
 ## Cumulative Plan Tiers (Default Display Currency: `CAD`)
 
@@ -10,7 +10,7 @@ Each paid tier automatically includes every capability from the tiers below it:
 | :--- | :--- | :--- | :--- | :--- |
 | `free` (Sandbox) | `$0` / `CA$0` | `30` Requests/Min | `1` key | 15-row sample preview, calculator & StackCaliper PR Guard CLI/Action |
 | `standard` | `$19` / `~CA$26/mo` | `300` Requests/Min | `3` keys | Everything in Sandbox + 100% of AI pricing, benchmarks & cloud CSV/JSON + Email digests |
-| `pro` | `$39` / `~CA$54/mo` | `600` Requests/Min | `5` keys | Everything in Standard + all 100 A3 Vector Charts (200 SVGs), Render API, Remote MCP & Slack/Discord webhooks |
+| `pro` | `$39` / `~CA$54/mo` | `600` Requests/Min | `5` keys | Everything in Standard + all 100 A3 Vector Charts (200 SVGs in UI + Render API), Remote MCP & Slack/Discord webhooks |
 | `enterprise` | `$99` / `~CA$137/mo` | `1,800` Requests/Min | `10` keys | Everything in Pro + full CISA KEV CVEs, official fix links, Org PR Guard rulesets & filtered webhooks |
 | `custom` | Tailored Quote | `3,000+` Requests/Min | Custom | Everything in Enterprise + 25+ team seats, volume agreements, custom feeds & direct CAD invoicing |
 
