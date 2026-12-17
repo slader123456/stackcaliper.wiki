@@ -3,7 +3,10 @@
 ## Frequently Asked Questions
 
 - **Why are my REST `/api/v1/catalog` results capped at 15 rows with `remediation_locked: true`?**  
-  Unauthenticated and `free` (Sandbox) keys receive a sample preview of up to 15 records (configurable 10-20) without vendor fix links. Authenticate with an active paid key (`standard`, `pro`, `enterprise`, or `custom`) via `Authorization: Bearer sc_live_...` or sign in at `https://stackcaliper.ca/account/` to unlock all 1,500+ deduplicated records across 547 feeds, all 608 interactive charts (SVG + `&format=json`), Shared Team Workspace seats, and official remediation URLs.
+  Unauthenticated and `free` (Sandbox) keys receive a sample preview of up to 15 records (configurable 10-20) without vendor fix links. Authenticate with an active paid key (`standard`, `pro`, `enterprise`, or `custom`) via `Authorization: Bearer sc_live_...` or sign in at `https://stackcaliper.ca/account/` to unlock all 2,000+ deduplicated records across 273 feeds, all 1520 interactive charts (SVG + `&format=json`), Shared Team Workspace seats, and official remediation URLs.
+
+- **How can I test my `sc_live_*` key and why might an API key return `401 invalid_or_revoked_api_key`?**  
+  Click **Verify Key Live** in `https://stackcaliper.ca/account/` or run `curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}" "https://stackcaliper.ca/api/v1/auth/verify"`. Keys are isolated per environment host (preview/staging vs production `https://stackcaliper.ca`): make sure your key was minted on the same origin you are querying. Also note that `format=json`, `provider=` filtering, and non-sample charts on `/api/v1/foundry/render` require an active Pro, Enterprise, or unlocked Custom subscription (`403 pro_tier_required`), whereas unauthenticated `format=svg` works on the 8 free sample charts (used by Obsidian/Markdown embeds).
 
 - **Why did my portal session sign out automatically after 1 hour?**  
   For credential hygiene, StackCaliper browser sessions expire automatically after 60 minutes (`3600` seconds), refreshing the page and clearing browser storage with a notification. Re-authenticate on `https://stackcaliper.ca/account/` to start a fresh 1-hour window.
@@ -25,5 +28,5 @@
   Email [`support@stackcaliper.ca`](mailto:support@stackcaliper.ca) or [open an issue on GitHub](https://github.com/slader123456/stackcaliper/issues).
 
 ---
-[<- Previous: 11. 608 Technical Vector Plates, JSON & Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
+[<- Previous: 11. 1520 Technical Vector Plates, JSON & Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
 <div align="right"><a href="Home"><strong>Next Page: Return to Wiki Home -&gt;</strong></a></div>

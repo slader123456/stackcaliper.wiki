@@ -19,7 +19,7 @@ Welcome to the official StackCaliper manual. Everything here is ordered from fas
 8. [08. Exploited CVEs, CISA KEV & Runtime Sunset Tracking](08-CVE-CISA-KEV-and-Runtime-Sunset-Tracking)
 9. [09. Account Plans, Team Workspaces, Multi-Key Vault & Security](09-Account-Plans-Multi-Key-Vault-and-Security)
 10. [10. Filtered Discord, Slack, Email & Signed Webhooks](10-Filtered-Discord-Slack-and-Email-Webhooks)
-11. [11. 608 Technical Vector Plates, JSON Workflows & 14 Live Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
+11. [11. 1520 Technical Vector Plates, JSON Workflows & 14 Live Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
 12. [12. Troubleshooting, Rate Limits & FAQ](12-Troubleshooting-Rate-Limits-and-FAQ)
 
 <div align="right"><a href="01-Quickstart-5-Minute-GitHub-Action"><strong>Next Page: 01. Quickstart: 5-Minute GitHub Action -&gt;</strong></a></div>

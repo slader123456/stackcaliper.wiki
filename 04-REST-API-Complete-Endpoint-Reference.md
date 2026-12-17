@@ -3,21 +3,22 @@
 Base URL: `https://stackcaliper.ca`  
 Machine-Readable Schema: [https://stackcaliper.ca/openapi.json](https://stackcaliper.ca/openapi.json)
 
-Send your `sc_live_*` key in `Authorization: Bearer sc_live_...` to raise the limit from `30` to `300`-`1,800` Requests Per Minute (`standard`+) and unlock all 1,500+ deduplicated records across 547 feeds, 1,100+ diffs, and deep official vendor documentation URLs.
+Send your `sc_live_*` key in `Authorization: Bearer sc_live_...` to raise the limit from `30` to `300`-`1,800` Requests Per Minute (`standard`+) and unlock all 2,000+ deduplicated records across 273 feeds, 1,800+ diffs, and deep official vendor documentation URLs.
 
 ## Public Intelligence Endpoints
 
 | Method | Path | Purpose |
 | :--- | :--- | :--- |
 | `GET` | `/api/v1/health` | Service status and edge clock check |
-| `GET` | `/api/v1/catalog` | Multi-filter catalog of 1,500+ models, clouds, EOLs, CVEs |
-| `GET` | `/api/v1/diffs` | Sorted `1,100+` diffs (critical exploits & deprecations first) |
+| `GET` | `/api/v1/auth/verify` | Verify Bearer `sc_live_*` key or session entitlement & live remaining RPM |
+| `GET` | `/api/v1/catalog` | Multi-filter catalog of 2,000+ models, clouds, EOLs, CVEs |
+| `GET` | `/api/v1/diffs` | Sorted `1,800+` diffs (critical exploits & deprecations first) |
 | `GET` | `/api/v1/advisories` | Focused security & deprecation advisories (`CISA KEV`, `EPSS`, EOL) |
 | `GET` | `/api/v1/pricing/estimate` | Live monthly token cost estimation across providers |
 | `GET` | `/api/v1/benchmarks/recommend` | Cost vs Coding/Writing/Reasoning Pareto recommender |
 | `GET` | `/api/v1/currencies` | Live FX table (`CAD` default + `USD`, `EUR`, `GBP`, `AUD`, `JPY`) |
 | `GET` | `/api/v1/languages` | 12 supported UI & API language metadata (`ar` includes `rtl`) |
-| `GET` | `/api/v1/foundry/render` | Render any of 608 A3 charts as SVG (`?format=svg`) or workflow JSON (`?format=json`) |
+| `GET` | `/api/v1/foundry/render` | Render any of 1520 A3 charts (`?format=svg`; `?format=json` & `?provider=` require Pro+) |
 | `GET` | `/api/v1/badges/{id}.svg` | Render any of 14 live repo telemetry badges |
 | `GET` | `/feed.xml` | Atom XML feed of priority changes |
 | `POST` | `/mcp` | JSON-RPC 2.0 Streamable HTTP MCP endpoint |

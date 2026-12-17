@@ -11,7 +11,7 @@
 - [08. CVE, KEV & EOL Tracking](08-CVE-CISA-KEV-and-Runtime-Sunset-Tracking)
 - [09. Plans, Teams, Keys & Auth](09-Account-Plans-Multi-Key-Vault-and-Security)
 - [10. Filtered Webhook Alerts](10-Filtered-Discord-Slack-and-Email-Webhooks)
-- [11. 608 Charts, JSON & Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
+- [11. 1520 Charts, JSON & Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
 - [12. Troubleshooting & FAQ](12-Troubleshooting-Rate-Limits-and-FAQ)
 
 **Resources**

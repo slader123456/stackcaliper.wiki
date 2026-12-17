@@ -10,7 +10,7 @@ Each paid tier automatically includes every capability from the tiers below it:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `sandbox` (`free`) | `$0` / `CA$0` | `30` Requests/Min | `1` seat | `1` key | 15-row sample preview, calculator, 8 sample charts & StackCaliper PR Guard CLI/Action |
 | `standard` | `$19` / `~CA$27/mo` | `300` Requests/Min | `3` seats | `3` keys | Everything in Sandbox + 100% of AI pricing, benchmarks & cloud CSV/JSON + Email digests |
-| `pro` | `$39` / `~CA$55/mo` | `600` Requests/Min | `5` seats | `5` keys | Everything in Standard + all 608 A3 Charts (1,216 SVGs + JSON Workflow API), Remote MCP & Slack/Discord webhooks |
+| `pro` | `$39` / `~CA$55/mo` | `600` Requests/Min | `5` seats | `5` keys | Everything in Standard + all 1520 A3 Charts (3,040 SVGs + JSON Workflow API), Remote MCP & Slack/Discord webhooks |
 | `enterprise` | `$99` / `~CA$140/mo` | `1,800` Requests/Min | `15` seats | `10` keys | Everything in Pro + full CISA KEV CVEs, official fix links, Org PR Guard rulesets & filtered webhooks |
 | `custom` | Tailored Quote | `3,000+` Requests/Min | `25+` configurable | Configurable | Everything in Enterprise + custom seat limits, volume agreements, bespoke feeds & direct CAD invoicing |
 
@@ -36,6 +36,15 @@ Paid subscribers (`standard`, `pro`, `enterprise`, `custom`) can generate separa
 - **Password Policy:** Minimum 12 characters requiring uppercase, lowercase, digit, and symbol characters, blocking common sequences.
 - **Password Reuse Protection:** Changing or resetting a password blocks reuse of any of your **last 5 passwords** (`HTTP 400 password_recently_used`).
 - **Session Isolation:** Browser sessions use `HttpOnly; Secure; SameSite=Strict` cookies plus same-origin POST verification.
+
+## Two-Factor Authentication (Authenticator App TOTP + Recovery Codes)
+
+All StackCaliper accounts support standard 6-digit authenticator app 2FA (`Google Authenticator`, `1Password`, `Bitwarden`, `Authy`) with 8 single-use backup recovery codes:
+
+1. **Generate Setup Secret & QR:** Authenticate on `https://stackcaliper.ca/account/` and call `POST /api/v1/account/2fa/setup` (or click **Generate Authenticator QR & Secret**) to retrieve your `secret`, `otpauth_uri`, and QR SVG.
+2. **Confirm & Enable:** Enter the live 6-digit TOTP code into `POST /api/v1/account/2fa/enable` (`{"totp_code": "123456"}`). The response returns your **8 single-use `XXXX-XXXX` backup recovery codes** (`recovery_codes`); save them offline immediately.
+3. **Challenge Login Flow:** Subsequent `POST /api/v1/auth/login` calls return `{"mfa_required": true}` until you include `totp_code` (or `mfa_code`) set to either your live 6-digit TOTP code or one of your single-use `XXXX-XXXX` backup recovery codes.
+4. **Disable:** Submit your `password` and either a valid TOTP code or backup recovery code in `totp_code` to `POST /api/v1/account/2fa/disable` (or contact [`support@stackcaliper.ca`](mailto:support@stackcaliper.ca) if locked out).
 
 ---
 [<- Previous: 08. CVE, KEV & Sunset Tracking](08-CVE-CISA-KEV-and-Runtime-Sunset-Tracking)
