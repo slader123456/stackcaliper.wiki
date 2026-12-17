@@ -3,7 +3,7 @@
 ## Frequently Asked Questions
 
 - **Why are my REST `/api/v1/catalog` results capped at 15 rows with `remediation_locked: true`?**  
-  Unauthenticated and `free` (Sandbox) keys receive a sample preview of up to 15 records (configurable 10-20) without vendor fix links. Authenticate with an active paid key (`standard`, `pro`, `enterprise`, or `custom`) via `Authorization: Bearer sc_live_...` or sign in at `https://stackcaliper.ca/account/` to unlock all 1,300+ deduplicated records, all 100 interactive charts in the browser, and official remediation URLs.
+  Unauthenticated and `free` (Sandbox) keys receive a sample preview of up to 15 records (configurable 10-20) without vendor fix links. Authenticate with an active paid key (`standard`, `pro`, `enterprise`, or `custom`) via `Authorization: Bearer sc_live_...` or sign in at `https://stackcaliper.ca/account/` to unlock all 1,500+ deduplicated records across 547 feeds, all 608 interactive charts (SVG + `&format=json`), Shared Team Workspace seats, and official remediation URLs.
 
 - **Why did my portal session sign out automatically after 1 hour?**  
   For credential hygiene, StackCaliper browser sessions expire automatically after 60 minutes (`3600` seconds), refreshing the page and clearing browser storage with a notification. Re-authenticate on `https://stackcaliper.ca/account/` to start a fresh 1-hour window.
@@ -25,5 +25,5 @@
   Email [`support@stackcaliper.ca`](mailto:support@stackcaliper.ca) or [open an issue on GitHub](https://github.com/slader123456/stackcaliper/issues).
 
 ---
-[<- Previous: 11. 100 Technical Vector Plates & 14 Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
+[<- Previous: 11. 608 Technical Vector Plates, JSON & Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
 <div align="right"><a href="Home"><strong>Next Page: Return to Wiki Home -&gt;</strong></a></div>

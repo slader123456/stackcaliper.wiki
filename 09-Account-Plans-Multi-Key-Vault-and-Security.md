@@ -6,13 +6,21 @@ Compare cumulative bundles at **[https://stackcaliper.ca/plans/](https://stackca
 
 Each paid tier automatically includes every capability from the tiers below it:
 
-| Plan | Monthly (`USD` / approx `CAD`) | Rate Limit | Keys per Account | Cumulative Capabilities |
-| :--- | :--- | :--- | :--- | :--- |
-| `free` (Sandbox) | `$0` / `CA$0` | `30` Requests/Min | `1` key | 15-row sample preview, calculator & StackCaliper PR Guard CLI/Action |
-| `standard` | `$19` / `~CA$26/mo` | `300` Requests/Min | `3` keys | Everything in Sandbox + 100% of AI pricing, benchmarks & cloud CSV/JSON + Email digests |
-| `pro` | `$39` / `~CA$54/mo` | `600` Requests/Min | `5` keys | Everything in Standard + all 100 A3 Vector Charts (200 SVGs in UI + Render API), Remote MCP & Slack/Discord webhooks |
-| `enterprise` | `$99` / `~CA$137/mo` | `1,800` Requests/Min | `10` keys | Everything in Pro + full CISA KEV CVEs, official fix links, Org PR Guard rulesets & filtered webhooks |
-| `custom` | Tailored Quote | `3,000+` Requests/Min | Custom | Everything in Enterprise + 25+ team seats, volume agreements, custom feeds & direct CAD invoicing |
+| Plan | Monthly (`USD` / approx `CAD`) | Rate Limit | Team Seats | Keys per Account | Cumulative Capabilities |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `sandbox` (`free`) | `$0` / `CA$0` | `30` Requests/Min | `1` seat | `1` key | 15-row sample preview, calculator, 8 sample charts & StackCaliper PR Guard CLI/Action |
+| `standard` | `$19` / `~CA$27/mo` | `300` Requests/Min | `3` seats | `3` keys | Everything in Sandbox + 100% of AI pricing, benchmarks & cloud CSV/JSON + Email digests |
+| `pro` | `$39` / `~CA$55/mo` | `600` Requests/Min | `5` seats | `5` keys | Everything in Standard + all 608 A3 Charts (1,216 SVGs + JSON Workflow API), Remote MCP & Slack/Discord webhooks |
+| `enterprise` | `$99` / `~CA$140/mo` | `1,800` Requests/Min | `15` seats | `10` keys | Everything in Pro + full CISA KEV CVEs, official fix links, Org PR Guard rulesets & filtered webhooks |
+| `custom` | Tailored Quote | `3,000+` Requests/Min | `25+` configurable | Configurable | Everything in Enterprise + custom seat limits, volume agreements, bespoke feeds & direct CAD invoicing |
+
+## Shared Team Workspace & Member Invites
+
+Owners on `standard` (`3` seats), `pro` (`5` seats), `enterprise` (`15` seats), or `custom` (`25+` configurable seats) can invite teammates from `https://stackcaliper.ca/account/`:
+
+1. Owner creates a 7-day single-use invite via **Shared Team Workspace & Member Invites** (`POST /api/v1/account/team/invite`) and receives both an invite email (`alerts@stackcaliper.ca`) and copyable `/account/?invite_token=...` link.
+2. Teammate signs in with their personal email and accepts (`POST /api/v1/account/team/accept`). Their session and `sc_live_*` keys immediately inherit the workspace plan entitlements.
+3. Removing a teammate (`POST /api/v1/account/team/remove`) or leaving (`POST /api/v1/account/team/leave`) reverts inherited privileges immediately.
 
 ## Multi-Key Vault
 
