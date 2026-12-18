@@ -2,12 +2,14 @@
 
 StackCaliper audits every Pull Request automatically before dangerous runtime EOLs, Node-20 CI sunsetting actions, exploited package pins, retired AI model SKUs, or hardcoded credentials ever reach `main`.
 
+> **GitHub Marketplace Action:** [StackCaliper PR Cost, CVE & EOL Guard](https://github.com/marketplace/actions/stackcaliper-pr-cost-cve-eol-guard)
+
 ## Step 1: Add the Workflow File
 
-Create `.github/workflows/stackcaliper.yml` in your repository:
+Create `.github/workflows/stackcaliper-guard.yml` in your repository:
 
 ```yaml
-name: StackCaliper PR Guard
+name: "StackCaliper PR Guard"
 on:
   pull_request:
   push:
@@ -15,28 +17,29 @@ on:
 
 permissions:
   contents: read
+  security-events: write
 
 jobs:
-  stackcaliper:
+  guard:
     runs-on: ubuntu-24.04
     steps:
-      - name: Check out repository
+      - name: Fetch current repo code before running the check
         uses: actions/checkout@main
 
-      - name: Run StackCaliper Guard
+      - name: StackCaliper PR Cost, CVE & EOL Guard
         id: guard
         uses: slader123456/stackcaliper@latest
         with:
           target-path: "."
-          output-format: "text"
+          output-format: "sarif"
+          sarif-file: "stackcaliper.sarif"
           fail-on-findings: "true"
 
-      - name: Show Risk Outputs
+      - name: Upload SARIF report to GitHub Code Scanning
         if: always()
-        run: |
-          echo "Findings: ${{ steps.guard.outputs.findings-count }}"
-          echo "Score: ${{ steps.guard.outputs.risk-score }}/100 (${{ steps.guard.outputs.risk-grade }})"
-          echo "SLA: ${{ steps.guard.outputs.remediation-sla }}"
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: "stackcaliper.sarif"
 ```
 
 ## Step 2: Action Inputs & Outputs
@@ -44,21 +47,36 @@ jobs:
 | Input | Default | Options | Purpose |
 | :--- | :--- | :--- | :--- |
 | `target-path` | `.` | Relative path or file | Folder or file to scan |
-| `output-format` | `text` | `text`, `json`, `sarif` | Output format written to stdout |
-| `fail-on-findings` | `true` | `true`, `false` | Exit 1 when any finding exists |
+| `output-format` | `text` | text, json, or sarif | Output format written to stdout |
+| `sarif-file` | `""` | Relative .sarif path | Optional SARIF 2.1.0 report file path |
+| `fail-on-findings` | `true` | true or false | Exit non-zero when any error or warning exists |
 
 | Output | Example Value | Purpose |
 | :--- | :--- | :--- |
-| `findings-count` | `3` | Total findings detected |
-| `risk-score` | `45` | Bounded `0..100` PR risk score |
-| `raw-risk-score` | `45` | Uncapped sum of per-finding risk points |
-| `risk-grade` | `D` | Letter grade `A` (clean) to `F` (critical) |
-| `remediation-sla` | `Immediate (24h)` | Recommended fix window |
-| `active-rules-checked` | `897` | Total built-in and feed-compiled rules evaluated |
+| `findings-count` | `3` | Total count of findings detected |
+| `risk-score` | `45` | 0-100 risk score across vulnerabilities, sunsets, and spend drift |
+| `raw-risk-score` | `45` | Uncapped sum of per-finding risk points before 100 ceiling |
+| `risk-grade` | `D` | Risk letter grade (A clean through F critical) |
+| `remediation-sla` | `Immediate (24h)` | Recommended remediation SLA window |
+| `active-rules-checked` | `897` | Total built-in and live feed-compiled rules evaluated |
+| `sarif-file` | `stackcaliper.sarif` | Written SARIF file path when sarif-file input is set |
 
-Use `slader123456/stackcaliper@latest` or `@main` (or `@v1`) for automatic rule/scanner updates without editing workflow files.
+Use `slader123456/stackcaliper@latest` or `@v1` (or `@main`) for automatic rule/scanner updates without editing workflow files, or pin an immutable `vX.Y.Z` tag / commit SHA.
 
 Every workflow run also appends a Category Breakdown and per-finding Points table directly to the GitHub Actions Job Summary tab.
+
+## Step 3: Verify Baseline & Full-Spectrum Action Triggers Locally
+
+```bash
+# 1. Verify clean baseline exits 0 (Risk Score 0/100)
+bash stackcaliper/examples/action_test_clean_baseline.sh
+
+# 2. Verify full-spectrum CVE, EOL, Docker & AI cost triggers + SARIF 2.1.0
+bash stackcaliper/examples/action_test_full_spectrum_triggers.sh
+
+# 3. Optional: copy ready-made CI self-test workflow into any repository
+cp stackcaliper/examples/test_stackcaliper_action.yml .github/workflows/test-stackcaliper-action.yml
+```
 
 ---
 [<- Back: Wiki Home](Home)
