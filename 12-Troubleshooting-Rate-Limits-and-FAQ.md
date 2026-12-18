@@ -2,8 +2,8 @@
 
 ## Frequently Asked Questions
 
-- **Why are my REST `/api/v1/catalog` results capped at 15 rows with `remediation_locked: true`?**  
-  Unauthenticated and `free` (Sandbox) keys receive a sample preview of up to 15 records (configurable 10-20) without vendor fix links. Authenticate with an active paid key (`standard`, `pro`, `enterprise`, or `custom`) via `Authorization: Bearer sc_live_...` or sign in at `https://stackcaliper.ca/account/` to unlock all 2,100+ deduplicated records across 714 feeds, all 1684 interactive charts (SVG + `&format=json`), Shared Team Workspace seats, and official remediation URLs.
+- **Why do API endpoints return `401 api_key_required`, or why are Sandbox `/api/v1/catalog` results capped at 15 rows with `remediation_locked: true`?**  
+  All REST data, AI recommender, pricing estimator, Foundry render, and Tenant Audit routes plus MCP `tools/call` invocations require an active `Authorization: Bearer sc_live_...` API key or signed-in browser session (`401 api_key_required` or JSON-RPC `-32001` without credentials; `?api_key=` / `?token=` query credentials return `401 api_key_in_query_forbidden`). Free `sandbox` (`free`) keys receive a fixed stratified 15-row preview without offset pagination (`offset > 0` returns `403`) or vendor fix links. Authenticate with an active paid key (`standard`, `pro`, `enterprise`, or `custom`) via `Authorization: Bearer sc_live_...` or sign in at `https://stackcaliper.ca/account/` to unlock all 2,100+ deduplicated records across 714 feeds, all 1812 interactive charts (SVG + `&format=json`), Shared Team Workspace seats, and official remediation URLs.
 
 - **How can I test my `sc_live_*` key and why might an API key return `401 invalid_or_revoked_api_key`?**  
   Click **Verify Key Live** in `https://stackcaliper.ca/account/` or run `curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}" "https://stackcaliper.ca/api/v1/auth/verify"`. Keys are isolated per environment host (preview/staging vs production `https://stackcaliper.ca`): make sure your key was minted on the same origin you are querying. Also note that `/api/v1/foundry/render` requires an active `Authorization: Bearer sc_live_...` key or browser session (`401 api_key_required` on anonymous requests), and `format=json`, `provider=` filtering, and non-sample presets require Pro, Enterprise, or unlocked Custom plans (`403 pro_tier_required`), while the 8 sample portal SVGs under `/foundry/` remain browsable interactively.
@@ -28,5 +28,5 @@
   Email [`support@stackcaliper.ca`](mailto:support@stackcaliper.ca) or [open an issue on GitHub](https://github.com/slader123456/stackcaliper/issues).
 
 ---
-[<- Previous: 11. 1684 Technical Vector Plates, JSON & Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
+[<- Previous: 11. 1812 Technical Vector Plates, JSON & Badges](11-Technical-Vector-Plates-and-Live-Repo-Badges)
 <div align="right"><a href="Home"><strong>Next Page: Return to Wiki Home -&gt;</strong></a></div>

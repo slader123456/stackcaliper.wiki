@@ -1,14 +1,14 @@
-# 11. 1684 Technical Vector Plates, Workflow JSON API & 14 Live Badges
+# 11. 1812 Technical Vector Plates, Workflow JSON API & 14 Live Badges
 
-StackCaliper generates **1684 deterministic A3 landscape technical charts** (`3,368` theme-matched Archival Light & Instrument Dark SVGs with top `15m Auto-Refresh Window` `Updated:` headers + live `&format=json` workflow API endpoints) directly from verified telemetry, plus **14 embeddable badges** for GitHub READMEs.
+StackCaliper generates **1812 deterministic A3 landscape technical charts** (`3,624` theme-matched Archival Light & Instrument Dark SVGs with top `15m Auto-Refresh Window` `Updated:` headers + live `&format=json` workflow API endpoints) directly from verified telemetry, plus **14 embeddable badges** for GitHub READMEs.
 
 ## Browse, Integrate Into Workflows & Download Online
 
-Sign in once on Pro, Enterprise, or an unlocked Custom plan and open [https://stackcaliper.ca/foundry/](https://stackcaliper.ca/foundry/) to browse 24/48/96 paginated charts across all 4 domains (`421` charts each), click any chart thumbnail to zoom Archival/Instrument previews, click **Use in Stack / CI** to copy ready-made Markdown README links, live `&format=json` curl snippets, GitHub Actions chart-sync YAML, HTML/Grafana/Confluence embeds, or Cursor/Claude MCP JSON, or download Light and Dark SVGs directly:
-- **AI Benchmarks (`421` plates):** Coding/Writing/Reasoning Pareto curves, SWE-bench vs Aider vs Elo heatmaps, provider token frontiers, switch savings waterfalls
-- **Security & CVEs (`421` plates):** CISA KEV vs EPSS quadrants, CVSS severity distributions, cloud/package advisory backlogs, patch remediation queues
-- **Runtime Sunsets (`421` plates):** Python/Node/Go/Rust/Kubernetes/Ubuntu/Database EOL timelines, imminent sunset countdowns, payment rail migration paths
-- **Cloud & FinOps (`421` plates):** Multi-currency FX drift, Azure/AWS/GCP/Oracle GPU & compute TCO, storage/egress curves, 714-feed telemetry topologies
+Sign in once on Pro, Enterprise, or an unlocked Custom plan and open [https://stackcaliper.ca/foundry/](https://stackcaliper.ca/foundry/) to browse 24/48/96 paginated charts across all 4 domains (`453` charts each), click any chart thumbnail to zoom Archival/Instrument previews, click **Use in Stack / CI** to copy ready-made Markdown README links, live `&format=json` curl snippets, GitHub Actions chart-sync YAML, HTML/Grafana/Confluence embeds, or Cursor/Claude MCP JSON, or download Light and Dark SVGs directly:
+- **AI Benchmarks (`453` plates):** Coding/Writing/Reasoning Pareto curves, SWE-bench vs Aider vs Elo heatmaps, provider token frontiers, switch savings waterfalls
+- **Security & CVEs (`453` plates):** CISA KEV vs EPSS quadrants, CVSS severity distributions, cloud/package advisory backlogs, patch remediation queues
+- **Runtime Sunsets (`453` plates):** Python/Node/Go/Rust/Kubernetes/Ubuntu/Database EOL timelines, imminent sunset countdowns, payment rail migration paths
+- **Cloud & FinOps (`453` plates):** Multi-currency FX drift, Azure/AWS/GCP/Oracle GPU & compute TCO, storage/egress curves, 714-feed telemetry topologies
 
 Query structured JSON directly in any workflow:
 ```bash

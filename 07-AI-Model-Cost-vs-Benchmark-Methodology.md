@@ -19,7 +19,7 @@ For any monthly workload (`input_millions` + `output_millions`) and selected `ta
 ## Example API Request
 
 ```bash
-curl -s "https://stackcaliper.ca/api/v1/benchmarks/recommend?task=coding&input_millions=25&output_millions=5&currency=CAD&current_sku=claude-opus-4-6"
+curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}"   "https://stackcaliper.ca/api/v1/benchmarks/recommend?task=coding&input_millions=25&output_millions=5&currency=CAD&current_sku=claude-opus-4-6"
 ```
 
 ---

@@ -18,7 +18,7 @@ Send your `sc_live_*` key in `Authorization: Bearer sc_live_...` to raise the li
 | `GET` | `/api/v1/benchmarks/recommend` | Cost vs Coding/Writing/Reasoning Pareto recommender |
 | `GET` | `/api/v1/currencies` | Live FX table (`CAD` default + `USD`, `EUR`, `GBP`, `AUD`, `JPY`) |
 | `GET` | `/api/v1/languages` | 12 supported UI & API language metadata (`ar` includes `rtl`) |
-| `GET` | `/api/v1/foundry/render` | Authenticated Render API for 1684 A3 charts (`?format=svg`; `?format=json` & `?provider=` require Pro+) |
+| `GET` | `/api/v1/foundry/render` | Authenticated Render API for 1812 A3 charts (`?format=svg`; `?format=json` & `?provider=` require Pro+) |
 | `POST` | `/api/v1/tenant/audit` | Enterprise Cloud Tenant Cost & Risk Auditor (`Azure`, `AWS`, `GCP`, `OCI` read-only inventory JSON; rejects raw secrets with 400) |
 | `GET` | `/api/v1/badges/{id}.svg` | Render any of 14 live repo telemetry badges |
 | `GET` | `/feed.xml` | Atom XML feed of priority changes |
