@@ -1,13 +1,14 @@
 # 03. SARIF 2.1.0 & GitHub Code Scanning
 
-When you run `output-format: "sarif"`, StackCaliper emits a compliant SARIF 2.1.0 document containing exact file paths, start line numbers, rule descriptors, and copy-paste remediations.
+Running sarif output emits a compliant SARIF 2.1.0 report with file paths, start line numbers, rule descriptors, and remediation guidance.
 
 ## Upload Annotations Directly Into Pull Requests
 
-Add the runnable workflow in [`examples/github_workflow_sarif.yml`](https://github.com/slader123456/stackcaliper/blob/main/examples/github_workflow_sarif.yml):
+Example workflow link: [examples/github_workflow_sarif.yml](https://github.com/slader123456/stackcaliper/blob/main/examples/github_workflow_sarif.yml)
 
 ```yaml
-name: StackCaliper SARIF Scan
+name: "StackCaliper PR Security & Cost Gate"
+
 on:
   pull_request:
   push:
@@ -18,30 +19,37 @@ permissions:
   security-events: write
 
 jobs:
-  sarif:
+  stackcaliper-guard:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@main
+      - name: Check out repository
+        uses: actions/checkout@main
 
-      - name: Generate SARIF report
-        uses: slader123456/stackcaliper@latest
+      - name: Run StackCaliper Guard Action
         id: guard
+        uses: slader123456/stackcaliper@latest
         with:
           target-path: "."
           output-format: "sarif"
           sarif-file: "stackcaliper.sarif"
-          fail-on-findings: "false"
+          fail-on-findings: "true"
 
-      - name: Enforce Risk Score threshold
-        if: steps.guard.outputs.findings-count != '0'
+      - name: Upload SARIF report to GitHub Code Scanning
+        if: always() && hashFiles('stackcaliper.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: "stackcaliper.sarif"
+
+      - name: Print Risk Score & SLA
+        if: always()
         run: |
-          echo "SARIF report saved to: ${{ steps.guard.outputs.sarif-file }}"
-          echo "PR Risk Score: ${{ steps.guard.outputs.risk-score }}/100 (${{ steps.guard.outputs.risk-grade }})"
-          echo "SLA: ${{ steps.guard.outputs.remediation-sla }}"
+          echo "Count: ${{ steps.guard.outputs.findings-count }}"
+          echo "Risk Score: ${{ steps.guard.outputs.risk-score }}/100 (${{ steps.guard.outputs.risk-grade }})"
+          echo "Remediation SLA: ${{ steps.guard.outputs.remediation-sla }}"
 ```
 
-GitHub displays SARIF findings inline on the exact diff lines inside Pull Requests and tracks resolution status over time in **Security -> Code scanning alerts**.
+GitHub displays SARIF findings inline on the exact diff lines inside Pull Requests and tracks resolution status over time under Security -> Code scanning alerts.
 
 ---
 [<- Previous: 02. Local CLI & Risk Scores](02-Local-CLI-Installation-and-Risk-Scores)
-<div align="right"><a href="04-REST-API-Complete-Endpoint-Reference"><strong>Next Page: 04. Complete REST API Reference -&gt;</strong></a></div>
+<div align="right"><a href="04-REST-API-Complete-Endpoint-Reference"><strong>Next Page: 04. REST API &amp; Tenant Audit -&gt;</strong></a></div>

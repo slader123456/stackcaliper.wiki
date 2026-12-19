@@ -1,14 +1,8 @@
 # 06. MCP Server Setup (Cursor, Claude Desktop, Windsurf & VS Code)
 
-StackCaliper hosts a public Streamable HTTP **Model Context Protocol (MCP)** endpoint at:
+StackCaliper hosts a public Streamable HTTP Model Context Protocol endpoint speaking JSON-RPC 2.0 at https://stackcaliper.ca/mcp. An active Authorization: Bearer sc_live_... header is required on every tools/call request (anonymous calls return JSON-RPC -32001).
 
-```text
-https://stackcaliper.ca/mcp
-```
-
-It speaks standard JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) with zero local daemon required. Passing an active `Authorization: Bearer sc_live_...` header is required on every `tools/call` invocation (unauthenticated `tools/call` requests return JSON-RPC `-32001`), and upgrading unlocks all 2,100+ records, 600+ Requests Per Minute, and official vendor remediation links inside agent replies.
-
-## Cursor (`.cursor/mcp.json`)
+## Cursor (.cursor/mcp.json)
 
 ```json
 {
@@ -23,7 +17,7 @@ It speaks standard JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) with 
 }
 ```
 
-## VS Code Copilot (`.vscode/mcp.json`)
+## VS Code Copilot (.vscode/mcp.json)
 
 ```json
 {
@@ -39,7 +33,7 @@ It speaks standard JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) with 
 }
 ```
 
-## Windsurf (`~/.codeium/windsurf/mcp_config.json`) & Claude Desktop
+## Windsurf (~/.codeium/windsurf/mcp_config.json) & Claude Desktop
 
 ```json
 {
@@ -54,16 +48,16 @@ It speaks standard JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) with 
 }
 ```
 
-## All 5 Available MCP Tools
+## All 5 Available MCP Tools (Matched to tools/list Schema)
 
-1. `query_sku_diffs`: Filter price changes, sunsets, and exploited CVEs by `q`, `category`, `provider`, `severity`, `task_focus`, `only_kev`, `currency`, `lang`, `limit`.
-2. `estimate_workload_cost`: Compute exact monthly token cost across providers in `CAD`, `USD`, `EUR`, `GBP`, `AUD`, or `JPY` (`input_millions`, `output_millions`, `sku`).
-3. `recommend_model_for_task`: Rank frontier LLMs for `coding`, `writing`, or `reasoning` by Pareto Value Score and compute savings vs. a `current_sku` (e.g., `gpt-4o` or `claude-opus-4-6`).
-4. `audit_cve_and_eol`: Query actively exploited CVEs (`only_kev=true`, `q="netscaler"`, `severity="critical"`) and upcoming runtime sunsets with official remediation URLs.
-5. `render_architecture_blueprint`: Fetch any of the 1812 A3 technical charts (`3,624` light & dark SVGs; Pro+ unlocks non-sample charts, `&format=json` workflow series, and `&provider=` filtering) (`preset`, `theme=archival|instrument`, `format=svg|json`, `provider`, `currency`, `lang`).
-
-Verify via curl or Node anytime: see [`examples/node_mcp_and_rest.mjs`](https://github.com/slader123456/stackcaliper/blob/main/examples/node_mcp_and_rest.mjs).
+| Tool | Accepted Parameters | Purpose |
+| :--- | :--- | :--- |
+| `query_sku_diffs` | `vertical, category, provider, severity, field, min_cvss, min_epss, q, only_kev, lang` | Filter live pricing changes, sunsets, and exploited CVEs |
+| `estimate_workload_cost` | `input_millions (req), output_millions (req), currency, lang` | Estimate monthly model spend in CAD or any supported currency |
+| `recommend_model_for_task` | `task (coding\|writing\|reasoning\|value\|cheap), input_millions, output_millions, monthly_budget_usd, current_sku, currency, lang` | Rank top models by Pareto Value Score with baseline savings delta |
+| `audit_cve_and_eol` | `ecosystem, severity, min_cvss, min_epss, q, query, only_kev, lang` | Inspect exploited KEVs, package advisories, and runtime sunsets |
+| `render_architecture_blueprint` | `preset, theme (archival\|instrument), format (svg\|json), provider, currency, lang` | Render any of 1812 charts (8 samples on Sandbox; full Pro+ unlock) |
 
 ---
-[<- Previous: 05. Filtering, Currencies & 12 Languages](05-Filtering-Currencies-and-12-Language-Localization)
-<div align="right"><a href="07-AI-Model-Cost-vs-Benchmark-Methodology"><strong>Next Page: 07. AI Model Cost vs. Benchmark Methodology -&gt;</strong></a></div>
+[<- Previous: 05. Filtering, Currencies & i18n](05-Filtering-Currencies-and-12-Language-Localization)
+<div align="right"><a href="07-AI-Model-Cost-vs-Benchmark-Methodology"><strong>Next Page: 07. AI Benchmark Methodology -&gt;</strong></a></div>

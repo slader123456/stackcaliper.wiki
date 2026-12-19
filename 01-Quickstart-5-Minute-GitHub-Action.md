@@ -1,12 +1,12 @@
 # 01. Quickstart: 5-Minute GitHub Action
 
-StackCaliper audits every Pull Request automatically before dangerous runtime EOLs, Node-20 CI sunsetting actions, exploited package pins, retired AI model SKUs, or hardcoded credentials ever reach `main`.
+StackCaliper audits every Pull Request automatically before dangerous runtime EOLs, Node-20 CI sunsetting actions, exploited package pins, retired AI model SKUs, or hardcoded credentials ever reach main.
 
-> **GitHub Marketplace Action:** [StackCaliper PR Cost, CVE & EOL Guard](https://github.com/marketplace/actions/stackcaliper-pr-cost-cve-eol-guard)
+> **GitHub Marketplace Action: **[StackCaliper PR Cost, CVE & EOL Guard](https://github.com/marketplace/actions/stackcaliper-pr-cost-cve-eol-guard)
 
 ## Step 1: Add the Workflow File
 
-Create `.github/workflows/stackcaliper-guard.yml` in your repository:
+Create .github/workflows/stackcaliper-guard.yml in any repository:
 
 ```yaml
 name: "StackCaliper PR Guard"
@@ -36,7 +36,7 @@ jobs:
           fail-on-findings: "true"
 
       - name: Upload SARIF report to GitHub Code Scanning
-        if: always()
+        if: always() && hashFiles('stackcaliper.sarif') != ''
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: "stackcaliper.sarif"
@@ -58,12 +58,12 @@ jobs:
 | `raw-risk-score` | `45` | Uncapped sum of per-finding risk points before 100 ceiling |
 | `risk-grade` | `D` | Risk letter grade (A clean through F critical) |
 | `remediation-sla` | `Immediate (24h)` | Recommended remediation SLA window |
-| `active-rules-checked` | `897` | Total built-in and live feed-compiled rules evaluated |
+| `active-rules-checked` | `866` | Total built-in and live feed-compiled rules evaluated |
 | `sarif-file` | `stackcaliper.sarif` | Written SARIF file path when sarif-file input is set |
 
-Use `slader123456/stackcaliper@latest` or `@v1` (or `@main`) for automatic rule/scanner updates without editing workflow files, or pin an immutable `vX.Y.Z` tag / commit SHA.
+Use slader123456/stackcaliper@latest, @v1, or @main for automatic rule and scanner updates without editing workflow files, or pin an immutable version tag or full commit SHA.
 
-Every workflow run also appends a Category Breakdown and per-finding Points table directly to the GitHub Actions Job Summary tab.
+Every workflow run appends a Category Breakdown and per-finding Points table directly to the GitHub Actions Job Summary tab.
 
 ## Step 3: Verify Baseline & Full-Spectrum Action Triggers Locally
 
@@ -80,4 +80,4 @@ cp stackcaliper/examples/test_stackcaliper_action.yml .github/workflows/test-sta
 
 ---
 [<- Back: Wiki Home](Home)
-<div align="right"><a href="02-Local-CLI-Installation-and-Risk-Scores"><strong>Next Page: 02. Local CLI Installation &amp; Risk Scores -&gt;</strong></a></div>
+<div align="right"><a href="02-Local-CLI-Installation-and-Risk-Scores"><strong>Next Page: 02. Local CLI &amp; Risk Scores -&gt;</strong></a></div>

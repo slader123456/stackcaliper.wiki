@@ -1,18 +1,17 @@
-# 11. 1812 Technical Vector Plates, Workflow JSON API & 14 Live Badges
+# 11. 1812 Technical Vector Charts, JSON Workflow API & 14 Live Badges
 
-StackCaliper generates **1812 deterministic A3 landscape technical charts** (`3,624` theme-matched Archival Light & Instrument Dark SVGs with top `15m Auto-Refresh Window` `Updated:` headers + live `&format=json` workflow API endpoints) directly from verified telemetry, plus **14 embeddable badges** for GitHub READMEs.
+StackCaliper generates 1812 deterministic A3 landscape technical charts (3,624 Archival Light & Instrument Dark SVGs + &format=json workflow endpoints) grouped evenly across 4 engineering domains (453 charts each), plus 14 live README badges.
 
-## Browse, Integrate Into Workflows & Download Online
+## 4 Chart Domains & Live JSON Workflow Query
 
-Sign in once on Pro, Enterprise, or an unlocked Custom plan and open [https://stackcaliper.ca/foundry/](https://stackcaliper.ca/foundry/) to browse 24/48/96 paginated charts across all 4 domains (`453` charts each), click any chart thumbnail to zoom Archival/Instrument previews, click **Use in Stack / CI** to copy ready-made Markdown README links, live `&format=json` curl snippets, GitHub Actions chart-sync YAML, HTML/Grafana/Confluence embeds, or Cursor/Claude MCP JSON, or download Light and Dark SVGs directly:
-- **AI Benchmarks (`453` plates):** Coding/Writing/Reasoning Pareto curves, SWE-bench vs Aider vs Elo heatmaps, provider token frontiers, switch savings waterfalls
-- **Security & CVEs (`453` plates):** CISA KEV vs EPSS quadrants, CVSS severity distributions, cloud/package advisory backlogs, patch remediation queues
-- **Runtime Sunsets (`453` plates):** Python/Node/Go/Rust/Kubernetes/Ubuntu/Database EOL timelines, imminent sunset countdowns, payment rail migration paths
-- **Cloud & FinOps (`453` plates):** Multi-currency FX drift, Azure/AWS/GCP/Oracle GPU & compute TCO, storage/egress curves, 714-feed telemetry topologies
+- **AI Benchmarks (453 charts): **Pareto coding/writing/reasoning frontiers, SWE-bench/Aider/Elo heatmaps, switch savings waterfalls.
+- **Security & CVEs (453 charts): **CISA KEV vs EPSS matrices, CVSS distributions, supply-chain and edge patch backlogs.
+- **Runtime Sunsets (453 charts): **Python, Node, Go, Rust, Kubernetes, container OS, and database EOL timelines.
+- **Cloud & FinOps (453 charts): **Multi-currency FX drift, regional GPU & storage/egress TCO, and 714-feed telemetry topologies.
 
-Query structured JSON directly in any workflow:
 ```bash
-curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}" \
+# Fetch structured chart JSON for CI or dashboards (Pro, Enterprise, or Custom)
+curl -s -H "Authorization: Bearer sc_live_your_key_here" \
   "https://stackcaliper.ca/api/v1/foundry/render?preset=ai-coding-pareto-frontier&format=json&provider=Anthropic&currency=CAD"
 ```
 
@@ -36,5 +35,5 @@ curl -s -H "Authorization: Bearer ${STACKCALIPER_API_KEY}" \
 ```
 
 ---
-[<- Previous: 10. Filtered Discord, Slack & Email Webhooks](10-Filtered-Discord-Slack-and-Email-Webhooks)
-<div align="right"><a href="12-Troubleshooting-Rate-Limits-and-FAQ"><strong>Next Page: 12. Troubleshooting, Rate Limits &amp; FAQ -&gt;</strong></a></div>
+[<- Previous: 10. Filtered Webhook Alerts](10-Filtered-Discord-Slack-and-Email-Webhooks)
+<div align="right"><a href="12-Troubleshooting-Rate-Limits-and-FAQ"><strong>Next Page: 12. Troubleshooting &amp; FAQ -&gt;</strong></a></div>

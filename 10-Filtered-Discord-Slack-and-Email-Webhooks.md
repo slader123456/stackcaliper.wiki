@@ -1,25 +1,18 @@
 # 10. Filtered Discord, Slack, Email & Signed Webhooks
 
-Instead of blasting noisy channels with hundreds of unrelated diffs, StackCaliper lets every account subscribe specifically to the vendors, severities, and keywords it cares about.
+Route high-signal alerts only for matching vendors, categories, severities, and CISA KEV status instead of noisy channel firehoses.
 
-## Alert Filter Controls (`POST /api/v1/account/alerts`)
+## Alert Filter Controls (POST /api/v1/account/alerts)
 
 | Field | Example | Effect |
 | :--- | :--- | :--- |
-| `categories` | `["security_advisories", "cloud_ai_pricing"]` | Restrict notifications to matching data categories |
-| `min_severity` | `"high"` | Ignore `low`/`medium` noise (`low`, `medium`, `high`, `critical`) |
-| `only_kev` | `true` | Only alert when CISA KEV active exploitation is confirmed |
-| `keywords` | `["netscaler", "anthropic", "urllib3"]` | Case-insensitive match against summary, title, provider, notes, SKU |
+| `categories` | `["security_advisories", "cloud_ai_pricing"]` | Restrict alerts to selected data verticals |
+| `min_severity` | `"high"` | Suppress lower-urgency noise (low, medium, high, critical) |
+| `only_kev` | `true` | Deliver security alerts strictly for CISA KEV exploited vulnerabilities |
+| `keywords` | `["netscaler", "anthropic", "urllib3"]` | Case-insensitive keyword filter matching summary, title, provider, notes, or SKU |
 
-## Channels Supported
-
-1. **Email Digests (`alerts@stackcaliper.ca`):** Rich text + HTML digest with clickable **Official Source** and **Remediation Documentation** links.
-2. **Discord Webhooks (`https://discord.com/api/webhooks/...`):** Branded embeds with clickable vendor source & remediation links (`View Official Fix Docs`) and clean word-boundary summaries (no cut-off mid-word lines).
-3. **Slack Incoming Webhooks (`https://hooks.slack.com/services/...`):** Clean Block Kit cards with linked titles and remediation links.
-4. **Signed Custom HTTPS Webhooks:** Delivers JSON payloads signed with HMAC-SHA256 in the `X-StackCaliper-Signature` header.
-
-All outbound URLs strictly require public `https://` hosts; localhost and private IP ranges (`127.0.0.1`, `169.254.x.x`, `10.x.x.x`, `192.168.x.x`) are blocked (`400`) to prevent SSRF abuse.
+Supported channels: Email digests (alerts@stackcaliper.ca), Discord embeds, Slack Block Kit cards, and HMAC-SHA256 signed custom HTTPS webhooks (X-StackCaliper-Signature). Outbound targets strictly enforce public HTTPS with loopback and private IP blocking.
 
 ---
-[<- Previous: 09. Plans, Multi-Key Vault & Security](09-Account-Plans-Multi-Key-Vault-and-Security)
-<div align="right"><a href="11-Technical-Vector-Plates-and-Live-Repo-Badges"><strong>Next Page: 11. Technical Vector Plates &amp; Badges -&gt;</strong></a></div>
+[<- Previous: 09. Plans, Teams, Org & 2FA](09-Account-Plans-Multi-Key-Vault-and-Security)
+<div align="right"><a href="11-Technical-Vector-Plates-and-Live-Repo-Badges"><strong>Next Page: 11. 1812 Charts, JSON &amp; Badges -&gt;</strong></a></div>
