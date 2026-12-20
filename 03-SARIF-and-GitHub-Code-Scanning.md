@@ -23,11 +23,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
-        uses: actions/checkout@main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run StackCaliper Guard Action
         id: guard
-        uses: slader123456/stackcaliper@latest
+        uses: slader123456/stackcaliper@8d0a2486ab8325b63137d28ddd73e126a5ac3efe # v1
         with:
           target-path: "."
           output-format: "sarif"
@@ -36,16 +38,21 @@ jobs:
 
       - name: Upload SARIF report to GitHub Code Scanning
         if: always() && hashFiles('stackcaliper.sarif') != ''
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           sarif_file: "stackcaliper.sarif"
 
       - name: Print Risk Score & SLA
         if: always()
+        env:
+          FINDINGS_COUNT: ${{ steps.guard.outputs.findings-count }}
+          RISK_SCORE: ${{ steps.guard.outputs.risk-score }}
+          RISK_GRADE: ${{ steps.guard.outputs.risk-grade }}
+          REMEDIATION_SLA: ${{ steps.guard.outputs.remediation-sla }}
         run: |
-          echo "Count: ${{ steps.guard.outputs.findings-count }}"
-          echo "Risk Score: ${{ steps.guard.outputs.risk-score }}/100 (${{ steps.guard.outputs.risk-grade }})"
-          echo "Remediation SLA: ${{ steps.guard.outputs.remediation-sla }}"
+          echo "Count: ${FINDINGS_COUNT}"
+          echo "Risk Score: ${RISK_SCORE}/100 (${RISK_GRADE})"
+          echo "Remediation SLA: ${REMEDIATION_SLA}"
 ```
 
 GitHub displays SARIF findings inline on the exact diff lines inside Pull Requests and tracks resolution status over time under Security -> Code scanning alerts.
