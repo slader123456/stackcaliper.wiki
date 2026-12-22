@@ -21,15 +21,16 @@ permissions:
 jobs:
   stackcaliper-guard:
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@main
         with:
           persist-credentials: false
 
       - name: Run StackCaliper Guard Action
         id: guard
-        uses: slader123456/stackcaliper@8d0a2486ab8325b63137d28ddd73e126a5ac3efe # v1
+        uses: slader123456/stackcaliper@latest
         with:
           target-path: "."
           output-format: "sarif"
@@ -38,7 +39,7 @@ jobs:
 
       - name: Upload SARIF report to GitHub Code Scanning
         if: always() && hashFiles('stackcaliper.sarif') != ''
-        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        uses: github/codeql-action/upload-sarif@main
         with:
           sarif_file: "stackcaliper.sarif"
 

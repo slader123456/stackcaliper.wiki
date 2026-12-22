@@ -1,6 +1,6 @@
 # 02. Local CLI Installation, Rules & Risk Scores
 
-Run stackcaliper-guard locally with zero network calls across 800+ built-in and live feed-compiled rules.
+Run stackcaliper-guard locally with zero network calls across 1,900+ built-in and live feed-compiled rules.
 
 ## Step 1: Clone, Build & Verify Standalone CLI
 
@@ -16,7 +16,9 @@ cargo build --release --manifest-path stackcaliper/rust-guard/Cargo.toml
 ./stackcaliper/rust-guard/target/release/stackcaliper-guard ./your-repo --format sarif > stackcaliper.sarif
 ```
 
-## Built-In & Feed-Compiled Rule Families (866 Active Rules)
+Supported flags: --format text, --format json, --format sarif, --summary-markdown report.md, --strict, --version, --help.
+
+## Built-In & Feed-Compiled Rule Families (1955 Active Rules)
 
 Each feed sync automatically compiles fresh ecosystem-scoped rules alongside core checks so Pull Request reviews keep pace with newly disclosed CVEs, package deprecations, secret prefixes, and cloud configuration traps.
 

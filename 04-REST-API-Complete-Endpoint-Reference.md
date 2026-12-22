@@ -1,6 +1,6 @@
 # 04. Complete REST API Endpoint & Tenant Auditor Reference
 
-Base URL: [https://stackcaliper.ca](https://stackcaliper.ca) | Machine-Readable OpenAPI 3.1 Spec: [https://stackcaliper.ca/openapi.json](../openapi.json)
+Base URL: [https://stackcaliper.ca](https://stackcaliper.ca) | Machine-Readable OpenAPI 3.1 Spec: [https://stackcaliper.ca/openapi.json](https://stackcaliper.ca/openapi.json)
 
 Send your active API key via Authorization: Bearer sc_live_... across all data, AI, Foundry, and Tenant Auditor endpoints (2,100+ deduplicated records across 714 curated feeds, 1,900+ diffs, and official vendor patch links).
 
@@ -21,7 +21,11 @@ Send your active API key via Authorization: Bearer sc_live_... across all data, 
 | `GET` | `/api/v1/foundry/render` | Authenticated SVG or Pro+ workflow JSON render across 1812 charts (Bearer key required) |
 | `POST` | `/api/v1/tenant/audit` | Enterprise Cloud Tenant Cost & Risk Auditor (read-only manifests/CSV/TSV/CLI; raw secrets rejected with HTTP 400) |
 | `GET` | `/api/v1/badges/{id}.svg` | Render any of 14 live repository telemetry SVG badges |
-| `GET` | `/feed.xml` | Atom 1.0 RSS changelog feed (15 stratified entries) |
+| `GET / HEAD` | `/feed.xml` | Public preview Atom 1.0 RSS feed (15 stratified rows; supports ?currency= and ?lang=) |
+| `GET / HEAD` | `/api/v1/feed.xml` | Public preview Atom 1.0 RSS API alias (15 stratified rows) |
+| `GET / HEAD` | `/api/v1/feed/live.xml` | Full Standard+ subscriber Atom 1.0 feed with official vendor fix URLs (Bearer key or session) |
+| `GET / HEAD` | `/api/v1/feed/pro.xml` | Alias for full Standard+ subscriber Atom 1.0 feed (Bearer key or session) |
+| `GET / HEAD` | `/feed/s/{feed_token}.xml` | Rotatable private RSS reader URL for Standard+ accounts (no Bearer header required) |
 | `POST` | `/mcp` | Streamable HTTP MCP JSON-RPC 2.0 endpoint (Bearer key required on tools/call) |
 
 ## Authenticated Account, Team, Verified Org & Security Endpoints
@@ -37,6 +41,7 @@ Send your active API key via Authorization: Bearer sc_live_... across all data, 
 | `POST` | `/api/v1/account/keys/create` | Paid Session | Create extra labeled sc_live_* integration key (up to 10/account) |
 | `POST` | `/api/v1/account/keys/revoke` | Paid Session | Revoke individual integration key immediately (HTTP 401) |
 | `POST` | `/api/v1/account/keys/rotate` | Session | Rotate compromised primary API key immediately |
+| `POST` | `/api/v1/account/feed-token/rotate` | Paid Session | Rotate private RSS/Atom reader feed token immediately |
 | `POST` | `/api/v1/account/alerts` | Session | Save Email, Discord, Slack, and signed HTTPS webhook filter rules |
 | `POST` | `/api/v1/account/alerts/test` | Session | Dispatch test alert matching current filter settings |
 | `POST` | `/api/v1/account/team/invite` | Paid Session | Invite teammate to Shared Team Workspace (3/5/15/25+ seats) |
