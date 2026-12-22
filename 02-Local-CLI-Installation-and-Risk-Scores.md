@@ -1,6 +1,6 @@
 # 02. Local CLI Installation, Rules & Risk Scores
 
-Run stackcaliper-guard locally with zero network calls across 1,900+ built-in and live feed-compiled rules.
+Run stackcaliper-guard locally with zero network calls across 2,000+ built-in and live feed-compiled rules.
 
 ## Step 1: Clone, Build & Verify Standalone CLI
 
@@ -18,7 +18,7 @@ cargo build --release --manifest-path stackcaliper/rust-guard/Cargo.toml
 
 Supported flags: --format text, --format json, --format sarif, --summary-markdown report.md, --strict, --version, --help.
 
-## Built-In & Feed-Compiled Rule Families (1955 Active Rules)
+## Built-In & Feed-Compiled Rule Families (2067 Active Rules)
 
 Each feed sync automatically compiles fresh ecosystem-scoped rules alongside core checks so Pull Request reviews keep pace with newly disclosed CVEs, package deprecations, secret prefixes, and cloud configuration traps.
 
@@ -28,7 +28,7 @@ Each feed sync automatically compiles fresh ecosystem-scoped rules alongside cor
 | `SC-CVE-001 / SC-ADV-*` | `advisories` | `error / warning` | Exploited package and container pins across PyPI, npm, Go, Rust, Maven, Kubernetes, Docker |
 | `SC-PAY-001 / SC-EOL-*` | `eol_sunsets` | `error / warning` | Sunsetting payment rails, EOL Python/Node/OS/database containers, and framework tags |
 | `SC-AI-001 / SC-MODEL-*` | `ai_cost_drift` | `error / warning` | Retired and high-spend hardcoded LLM identifiers (gpt-3.5-turbo, claude-2.0, text-davinci-003) |
-| `SC-CI-001 / SC-IAC-*` | `iac_ci_security` | `error / warning` | Malformed edge configs, privileged Kubernetes/Terraform/Docker flags, and deprecated CI actions |
+| `SC-CI-* / SC-IAC-* / SC-CWE-*` | `iac_ci_security` | `error / warning` | Multi-language CWE Top 25 & OWASP code/markup sinks, untrusted CI expressions, malformed edge configs, and IaC privilege flags |
 
 ## Risk Score & SLA Calculation
 

@@ -21,6 +21,8 @@ Send your active API key via Authorization: Bearer sc_live_... across all data, 
 | `GET` | `/api/v1/foundry/render` | Authenticated SVG or Pro+ workflow JSON render across 1812 charts (Bearer key required) |
 | `POST` | `/api/v1/tenant/audit` | Enterprise Cloud Tenant Cost & Risk Auditor (read-only manifests/CSV/TSV/CLI; raw secrets rejected with HTTP 400) |
 | `GET` | `/api/v1/badges/{id}.svg` | Render any of 14 live repository telemetry SVG badges |
+| `GET / HEAD` | `/api/v1/guard/live-rules` | Signed 15-minute additive PR Guard delta rules with CWE/OWASP metadata and ETag/304 sync (public, zero repo upload) |
+| `POST` | `/api/v1/guard/scan` | In-memory PR Guard & CWE scanner for manifests, workflows, IaC, markup, or code snippets (Bearer key or session; rejects raw secrets) |
 | `GET / HEAD` | `/feed.xml` | Public preview Atom 1.0 RSS feed (15 stratified rows; supports ?currency= and ?lang=) |
 | `GET / HEAD` | `/api/v1/feed.xml` | Public preview Atom 1.0 RSS API alias (15 stratified rows) |
 | `GET / HEAD` | `/api/v1/feed/live.xml` | Full Standard+ subscriber Atom 1.0 feed with official vendor fix URLs (Bearer key or session) |

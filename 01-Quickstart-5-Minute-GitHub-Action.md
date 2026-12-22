@@ -17,10 +17,12 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   guard:
+    permissions:
+      contents: read
+      security-events: write
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -63,16 +65,16 @@ jobs:
 | `raw-risk-score` | `45` | Uncapped sum of per-finding risk points before 100 ceiling |
 | `risk-grade` | `D` | Risk letter grade (A clean through F critical) |
 | `remediation-sla` | `Immediate (24h)` | Recommended remediation SLA window |
-| `active-rules-checked` | `1955` | Total built-in and live feed-compiled rules evaluated |
+| `active-rules-checked` | `2067` | Total built-in and live feed-compiled rules evaluated |
 | `sarif-file` | `stackcaliper.sarif` | Written SARIF file path when sarif-file input is set |
-| `live-sync-status` | `verified_ed25519` | Status of 15m live rule sync or graceful fallback |
+| `live-sync-status` | `verified_ml_dsa_87` | Status of 15m live rule sync or graceful fallback |
 | `live-rules-loaded` | `0` | Verified live delta rules merged during this scan |
 
 Use slader123456/stackcaliper@latest, @v1, or @main for automatic rule and scanner updates without editing workflow files, or pin an immutable version tag or full commit SHA.
 
 Every workflow run appends a Category Breakdown and per-finding Points table directly to the GitHub Actions Job Summary tab.
 
-When live-sync is enabled, PR Guard pulls signed 15-minute additive delta rules from GET /api/v1/guard/live-rules with zero repository code uploaded, validates SHA-256 integrity and Ed25519 signatures locally, and falls back cleanly on HTTP 404 or network timeouts unless require-live-sync is true. The website scanner (POST /api/v1/guard/scan) and MCP scan_dependency_manifest share the exact same 5-category rule catalog.
+When live-sync is enabled, PR Guard pulls signed 15-minute additive delta rules from GET /api/v1/guard/live-rules with zero repository code uploaded, validates SHA-256 integrity and FIPS 204 ML-DSA-87 signatures locally, and falls back cleanly on HTTP 404 or network timeouts unless require-live-sync is true. The website scanner (POST /api/v1/guard/scan) and MCP scan_dependency_manifest share the exact same 5-category rule catalog.
 
 ## Step 3: Verify Baseline & Full-Spectrum Action Triggers Locally
 

@@ -1,6 +1,6 @@
 # 03. SARIF 2.1.0 & GitHub Code Scanning
 
-Running sarif output emits a compliant SARIF 2.1.0 report with file paths, start line numbers, rule descriptors, and remediation guidance.
+Running sarif output emits a compliant SARIF 2.1.0 report with MITRE CWE v5.1 (external/cwe/cwe-NNN) and OWASP tags, security-severity scores, Markdown help cards, file paths, start line numbers, and remediation guidance.
 
 ## Upload Annotations Directly Into Pull Requests
 
@@ -16,10 +16,12 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   stackcaliper-guard:
+    permissions:
+      contents: read
+      security-events: write
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
